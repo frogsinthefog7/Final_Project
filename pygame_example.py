@@ -1,6 +1,15 @@
 import pygame
 import button
 from time import *
+import sys
+
+pygame.mixer.init()
+pygame.mixer.music.load("music_for_game.mp3")
+pygame.mixer.music.play(-1)
+
+
+with open("log.log", "a") as f:
+        f.write("I WORK")
 
 pygame.init()
 screen = pygame.display.set_mode((0,0), pygame.FULLSCREEN)#add ,pygame.FULLSCREEN to make it not have an x out button
@@ -9,16 +18,16 @@ clock = pygame.time.Clock()
 running = True
 
 #load in assets
-Bedroom_button_image_pushed = pygame.image.load("Bedroom_pushed.png").convert_alpha()
-Bedroom_button_image_unpushed = pygame.image.load("Bedroom_unpushed.png").convert_alpha()
-Camera_button_image_pushed = pygame.image.load("Camera_pushed.png").convert_alpha()
-Camera_button_image_unpushed = pygame.image.load("Camera_unpushed.png").convert_alpha()
-DressUp_button_image_pushed = pygame.image.load("Dress-up_pushed.png").convert_alpha()
-DressUp_button_image_unpushed = pygame.image.load("Dress-up_unpushed.png").convert_alpha()
-Music_button_image_pushed = pygame.image.load("Music_pushed.png").convert_alpha()
-Music_button_image_unpushed = pygame.image.load("Music_unpushed.png").convert_alpha()
-Exit_button_image_pushed = pygame.image.load("Exit_pushed.png").convert_alpha()
-Exit_button_image_unpushed = pygame.image.load("Exit_unpushed.png").convert_alpha()
+Bedroom_button_image_pushed = pygame.image.load("/home/mads/Final_Project_Git/Final_Project/Bedroom_pushed.png").convert_alpha()
+Bedroom_button_image_unpushed = pygame.image.load("/home/mads/Final_Project_Git/Final_Project/Bedroom_unpushed.png").convert_alpha()
+Camera_button_image_pushed = pygame.image.load("/home/mads/Final_Project_Git/Final_Project/Camera_pushed.png").convert_alpha()
+Camera_button_image_unpushed = pygame.image.load("/home/mads/Final_Project_Git/Final_Project/Camera_unpushed.png").convert_alpha()
+DressUp_button_image_pushed = pygame.image.load("/home/mads/Final_Project_Git/Final_Project/Dress-up_pushed.png").convert_alpha()
+DressUp_button_image_unpushed = pygame.image.load("/home/mads/Final_Project_Git/Final_Project/Dress-up_unpushed.png").convert_alpha()
+Music_button_image_pushed = pygame.image.load("/home/mads/Final_Project_Git/Final_Project/Music_pushed.png").convert_alpha()
+Music_button_image_unpushed = pygame.image.load("/home/mads/Final_Project_Git/Final_Project/Music_unpushed.png").convert_alpha()
+Exit_button_image_pushed = pygame.image.load("/home/mads/Final_Project_Git/Final_Project/Exit_pushed.png").convert_alpha()
+Exit_button_image_unpushed = pygame.image.load("/home/mads/Final_Project_Git/Final_Project/Exit_unpushed.png").convert_alpha()
 
 #create buttons instance
 x = screen.get_width()
@@ -114,4 +123,6 @@ while running:
     
     clock.tick(60)  # limits FPS to 60
 
+pygame.mixer.music.stop()
 pygame.quit()
+sys.exit()

@@ -3,13 +3,14 @@ from picamera2 import Picamera2
 
 # 1. Initialize Pygame
 pygame.init()
-res = (800, 600)
+res = (400, 300)
 screen = pygame.display.set_mode(res)
 pygame.display.set_caption("Picamera2 + Pygame")
 clock = pygame.time.Clock()
 
 # 2. Configure Picamera2
 picam2 = Picamera2()
+screen = pygame.display.set_mode((0,0))#add ,pygame.FULLSCREEN to make it not have an x out button
 config = picam2.create_preview_configuration(
     main={"size": res, "format": "BGR888"}
 )

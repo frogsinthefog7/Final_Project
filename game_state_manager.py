@@ -36,8 +36,6 @@ Music_button_unpushed = button.Button((x*3/4), (y*14/16), Music_button_image_unp
 Exit_button_pushed = button.Button((x*1/8), (y*14.75/16), Exit_button_image_pushed, (y//150))
 Exit_button_unpushed = button.Button((x*1/8), (y*14.75/16), Exit_button_image_unpushed, (y//150))
 
-
-
 class Game:
 
     def __init__(self):
@@ -187,7 +185,4 @@ class GameStateManager:
     def set_state(self, state):
         self.currentState = state
 
-
-if __name__ == '__main__':
-    game = Game()
-    game.run()
+game = Game()

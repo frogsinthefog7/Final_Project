@@ -153,6 +153,13 @@ class Music:
         self.gamestatemanager = gamestatemanager
     def run(self):
         self.display.fill('blue')
+        if Exit_button_unpushed.draw(screen) == True:
+            self.display.fill('blue')
+            Exit_button_pushed.draw(screen)
+            pygame.display.flip()
+            pygame.display.update()
+            sleep(.25)
+            game.running = False        
 
 class Camera:
     def __init__(self, display, gamestatemanager):
@@ -160,6 +167,13 @@ class Camera:
         self.gamestatemanager = gamestatemanager
     def run(self):
         self.display.fill('red')
+        if Exit_button_unpushed.draw(screen) == True:
+            self.display.fill('red')
+            Exit_button_pushed.draw(screen)
+            pygame.display.flip()
+            pygame.display.update()
+            sleep(.25)
+            game.running = False
 
 class Bedroom:
     def __init__(self, display, gamestatemanager):
@@ -167,6 +181,13 @@ class Bedroom:
         self.gamestatemanager = gamestatemanager
     def run(self):
         self.display.fill('green')
+        if Exit_button_unpushed.draw(screen) == True:
+            self.display.fill('green')
+            Exit_button_pushed.draw(screen)
+            pygame.display.flip()
+            pygame.display.update()
+            sleep(.25)
+            game.running = False
 
 class DressUp:
     def __init__(self, display, gamestatemanager):
@@ -174,6 +195,12 @@ class DressUp:
         self.gamestatemanager = gamestatemanager
     def run(self):
         self.display.fill('orange')
+        if Exit_button_unpushed.draw(screen) == True:
+            self.display.fill('orange')
+            pygame.display.flip()
+            pygame.display.update()
+            sleep(.25)
+            game.running = False
 
 class GameStateManager:
     def __init__(self, currentState):

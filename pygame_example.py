@@ -3,9 +3,10 @@ import button
 from time import *
 import sys
 
+
+#pygame.mixer.pre_init(44100, -16, 2, 2048)
 pygame.mixer.init()
-pygame.mixer.music.load("music_for_game.mp3")
-pygame.mixer.music.play(-1)
+pygame.mixer.music.load("/home/mads/Final_Project_Git/Final_Project/music_for_game.mp3")
 
 
 with open("log.log", "a") as f:
@@ -46,6 +47,8 @@ Exit_button_unpushed = button.Button((x*1/8), (y*14.75/16), Exit_button_image_un
 #use scale 8 for macbook
 
 color_fill = (202,228,241)
+
+pygame.mixer.music.play(-1)
 
 while running:
     # poll for events

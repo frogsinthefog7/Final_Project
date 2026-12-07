@@ -1,0 +1,39 @@
+import pygame
+from picamera2 import Picamera2
+
+# 1. Initialize Pygame
+pygame.init()
+res = (800, 600)
+screen = pygame.display.set_mode(res)
+pygame.display.set_caption("Picamera2 + Pygame")
+clock = pygame.time.Clock()
+
+# 2. Configure Picamera2
+picam2 = Picamera2()
+config = picam2.create_preview_configuration(
+    main={"size": res, "format": "BGR888"}
+)
+picam2.configure(config)
+picam2.start()
+
+# 3. Main Pygame Loop
+running = True
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+
+    # Capture frame as a NumPy array
+    frame = picam2.capture_array()
+
+    # Convert buffer to a Pygame Surface and draw it
+    img = pygame.image.frombuffer(frame.data, res, "RGB")
+    screen.blit(img, (0, 0))
+
+    # Draw any Pygame UI/sprites on top here
+    pygame.display.flip()
+    clock.tick(30)
+
+# 4. Cleanup
+picam2.stop()
+pygame.quit()

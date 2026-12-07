@@ -10,16 +10,16 @@ pi_path = '/home/mads/Final_Project_Git/Final_Project/'
 
 screen = pygame.display.set_mode((0,0), pygame.FULLSCREEN)#add ,pygame.FULLSCREEN to make it not have an x out button
 
-Bedroom_button_image_pushed = pygame.image.load(mac_path + "Buttons/Bedroom_pushed.png").convert_alpha()
-Bedroom_button_image_unpushed = pygame.image.load(mac_path + "Buttons/Bedroom_unpushed.png").convert_alpha()
-Camera_button_image_pushed = pygame.image.load(mac_path + "Buttons/Camera_pushed.png").convert_alpha()
-Camera_button_image_unpushed = pygame.image.load(mac_path + "Buttons/Camera_unpushed.png").convert_alpha()
-DressUp_button_image_pushed = pygame.image.load(mac_path + "Buttons/Dress-up_pushed.png").convert_alpha()
-DressUp_button_image_unpushed = pygame.image.load(mac_path + "Buttons/Dress-up_unpushed.png").convert_alpha()
-Music_button_image_pushed = pygame.image.load(mac_path + "Buttons/Music_pushed.png").convert_alpha()
-Music_button_image_unpushed = pygame.image.load(mac_path + "Buttons/Music_unpushed.png").convert_alpha()
-Exit_button_image_pushed = pygame.image.load(mac_path + "Buttons/Exit_pushed.png").convert_alpha()
-Exit_button_image_unpushed = pygame.image.load(mac_path + "Buttons/Exit_unpushed.png").convert_alpha()
+Bedroom_button_image_pushed = pygame.image.load(pi_path + "Buttons/Bedroom_pushed.png").convert_alpha()
+Bedroom_button_image_unpushed = pygame.image.load(pi_path + "Buttons/Bedroom_unpushed.png").convert_alpha()
+Camera_button_image_pushed = pygame.image.load(pi_path + "Buttons/Camera_pushed.png").convert_alpha()
+Camera_button_image_unpushed = pygame.image.load(pi_path + "Buttons/Camera_unpushed.png").convert_alpha()
+DressUp_button_image_pushed = pygame.image.load(pi_path + "Buttons/Dress-up_pushed.png").convert_alpha()
+DressUp_button_image_unpushed = pygame.image.load(pi_path + "Buttons/Dress-up_unpushed.png").convert_alpha()
+Music_button_image_pushed = pygame.image.load(pi_path + "Buttons/Music_pushed.png").convert_alpha()
+Music_button_image_unpushed = pygame.image.load(pi_path + "Buttons/Music_unpushed.png").convert_alpha()
+Exit_button_image_pushed = pygame.image.load(pi_path + "Buttons/Exit_pushed.png").convert_alpha()
+Exit_button_image_unpushed = pygame.image.load(pi_path + "Buttons/Exit_unpushed.png").convert_alpha()
 
 #create buttons instance
 x = screen.get_width()

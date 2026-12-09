@@ -10,7 +10,7 @@ clock = pygame.time.Clock()
 
 # 2. Configure Picamera2
 picam2 = Picamera2()
-screen = pygame.display.set_mode((0,0))#add ,pygame.FULLSCREEN to make it not have an x out button
+screen = pygame.display.set_mode((0,0), pygame.FULLSCREEN)#add ,pygame.FULLSCREEN to make it not have an x out button
 config = picam2.create_preview_configuration(
     main={"size": res, "format": "BGR888"}
 )
@@ -33,7 +33,8 @@ while running:
 
     # Convert buffer to a Pygame Surface and draw it
     img = pygame.image.frombuffer(frame.data, res, "RGB")
-    screen.blit(img, (0, 0))
+    img_rect = img.get_rect(center=screen.get_rect().center)
+    screen.blit(img, img_rect)
 
     # Draw any Pygame UI/sprites on top here
     pygame.display.flip()

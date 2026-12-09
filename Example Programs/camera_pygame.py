@@ -17,6 +17,10 @@ config = picam2.create_preview_configuration(
 picam2.configure(config)
 picam2.start()
 
+screen_rect = screen.get_rect()
+preview_rect = pygame.Rect((0,0), res)
+preview_rect.center = screen_rect.center
+
 # 3. Main Pygame Loop
 running = True
 while running:

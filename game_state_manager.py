@@ -2,7 +2,7 @@ import pygame
 import sys
 from time import *
 from picamera2 import Picamera2
-from pygame_main import *
+from Game_Screens import *
 
 picam2 = Picamera2()
 

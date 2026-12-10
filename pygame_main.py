@@ -3,6 +3,7 @@ from time import *
 from game_state_manager import *
 from picamera2 import Picamera2
 
+res = (400, 300)
 picam2 = Picamera2()
 screen = pygame.display.set_mode((0,0), pygame.FULLSCREEN)#add ,pygame.FULLSCREEN to make it not have an x out button
 config = picam2.create_preview_configuration(

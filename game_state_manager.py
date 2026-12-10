@@ -2,7 +2,9 @@ import pygame
 import sys
 import button
 from time import *
+from picamera2 import Picamera2
 
+picam2 = Picamera2()
 
 #make assets
 mac_path = '/Users/charlielehman/MadsPrograming/Final_Project/Final_Project/'

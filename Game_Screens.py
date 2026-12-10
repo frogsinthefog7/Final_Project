@@ -1,6 +1,7 @@
 import pygame
 from game_state_manager import *
 import button
+from picamera2 import Picamera2
 
 screen = pygame.display.set_mode((0,0), pygame.FULLSCREEN)
 x = screen.get_width()

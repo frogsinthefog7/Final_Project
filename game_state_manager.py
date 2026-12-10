@@ -3,7 +3,7 @@ import sys
 from time import *
 from picamera2 import Picamera2
 from pygame_main import *
-from Game_Screens import *
+import Game_Screens
 
 picam2 = Picamera2()
 
@@ -26,16 +26,16 @@ class Game:
         )
         picam2.configure(config)
         picam2.start()
-        screen_rect = screen.get_rect()
+        screen_rect = self.screen.get_rect()
         preview_rect = pygame.Rect((0,0), res)
         preview_rect.center = screen_rect.center
 
         self.GameStateManager = GameStateManager('homescreen')
-        self.homescreen = HomeScreen(self.screen, self.GameStateManager)
-        self.music = Music(self.screen, self.GameStateManager)
-        self.bedroom = Bedroom(self.screen, self.GameStateManager)
-        self.camera = Camera(self.screen, self.GameStateManager)
-        self.dressup = DressUp(self.screen,self.GameStateManager)
+        self.homescreen = Game_Screens.HomeScreen(self.screen, self.GameStateManager)
+        self.music = Game_Screens.Music(self.screen, self.GameStateManager)
+        self.bedroom = Game_Screens.Bedroom(self.screen, self.GameStateManager)
+        self.camera = Game_Screens.Camera(self.screen, self.GameStateManager)
+        self.dressup = Game_Screens.DressUp(self.screen,self.GameStateManager)
 
         self.states = {'homescreen': self.homescreen, 'music': self.music, 'bedroom':self.bedroom, 'camera':self.camera, 'dressup':self.dressup}
 

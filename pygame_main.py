@@ -2,7 +2,6 @@ import pygame
 from time import *
 from game_state_manager import *
 from picamera2 import Picamera2
-import button
 
 
 mac_path = '/Users/charlielehman/MadsPrograming/Final_Project/Final_Project/'
@@ -25,6 +24,8 @@ preview_rect.center = screen_rect.center
 pygame.mixer.init()
 pygame.mixer.music.load(pi_path + "Music/SweetHeartsSong.mp3")
 pygame.mixer.music.play(-1)
+
+game = Game()
 
 if __name__ == '__main__':
     game.run()

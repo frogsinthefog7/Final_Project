@@ -4,6 +4,7 @@ from game_state_manager import *
 from picamera2 import Picamera2
 import button
 
+
 mac_path = '/Users/charlielehman/MadsPrograming/Final_Project/Final_Project/'
 pi_path = '/home/mads/Final_Project_Git/Final_Project/'
 
@@ -16,6 +17,9 @@ config = picam2.create_preview_configuration(
 )
 picam2.configure(config)
 picam2.start()
+screen_rect = screen.get_rect()
+preview_rect = pygame.Rect((0,0), res)
+preview_rect.center = screen_rect.center
 
 #pygame.mixer.pre_init(44100, -16, 2, 2048)
 pygame.mixer.init()

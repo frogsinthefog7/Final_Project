@@ -5,6 +5,9 @@ import button
 screen = pygame.display.set_mode((0,0), pygame.FULLSCREEN)
 x = screen.get_width()
 y = screen.get_height()
+mac_path = '/Users/charlielehman/MadsPrograming/Final_Project/Final_Project/'
+pi_path = '/home/mads/Final_Project_Git/Final_Project/'
+
 
 
 color_fill = (202,228,241)

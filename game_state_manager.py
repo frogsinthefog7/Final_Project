@@ -2,6 +2,7 @@ import pygame
 import sys
 from time import *
 from picamera2 import Picamera2
+from pygame_main import *
 from Game_Screens import *
 
 picam2 = Picamera2()
@@ -18,6 +19,16 @@ class Game:
         pygame.display.set_caption("SweetHearts")
         self.clock = pygame.time.Clock()
         self.running = True
+        res = (400, 300)
+        picam2 = Picamera2()
+        config = picam2.create_preview_configuration(
+            main={"size": res, "format": "BGR888"}
+        )
+        picam2.configure(config)
+        picam2.start()
+        screen_rect = screen.get_rect()
+        preview_rect = pygame.Rect((0,0), res)
+        preview_rect.center = screen_rect.center
 
         self.GameStateManager = GameStateManager('homescreen')
         self.homescreen = HomeScreen(self.screen, self.GameStateManager)

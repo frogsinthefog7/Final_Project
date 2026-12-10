@@ -173,7 +173,18 @@ class Camera:
             pygame.display.flip()
             pygame.display.update()
             sleep(.25)
+            picam2.stop()
             game.running = False
+        # Capture frame as a NumPy array
+        frame = picam2.capture_array()
+        
+        # Convert buffer to a Pygame Surface and draw it
+        img = pygame.image.frombuffer(frame.data, res, "RGB")
+        img_rect = img.get_rect(center=screen.get_rect().center)
+        screen.blit(img, img_rect)
+        
+        # Draw any Pygame UI/sprites on top here
+        pygame.display.flip()
 
 class Bedroom:
     def __init__(self, display, gamestatemanager):

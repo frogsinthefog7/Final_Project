@@ -23,6 +23,8 @@ pygame.mixer.init()
 pygame.mixer.music.load(pi_path + "Music/SweetHeartsSong.mp3")
 pygame.mixer.music.play(-1)
 
+game = Game()
+
 if __name__ == '__main__':
     game = game_state_manager.Game()
     game.run()

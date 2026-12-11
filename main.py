@@ -176,7 +176,7 @@ class HomeScreen:
             sleep(.25)
             running = False
 
-class Music:
+class Music:r
     def __init__(self, display, gamestatemanager):
         self.display = display
         self.gamestatemanager = gamestatemanager

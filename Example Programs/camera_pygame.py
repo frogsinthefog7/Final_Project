@@ -4,7 +4,7 @@ from picamera2 import Picamera2
 # 1. Initialize Pygame
 pygame.init()
 res = (400, 300)
-screen = pygame.display.set_mode(res)
+screen = pygame.display.set_mode((res))
 pygame.display.set_caption("Picamera2 + Pygame")
 clock = pygame.time.Clock()
 

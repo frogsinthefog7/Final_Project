@@ -2,36 +2,56 @@ import pygame
 import sys
 from time import *
 from picamera2 import Picamera2
-from pygame_main import *
+#from pygame_main import *
 import button
-import pygame_main
+#import pygame_main
 
 #make assets
 mac_path = '/Users/charlielehman/MadsPrograming/Final_Project/Final_Project/'
 pi_path = '/home/mads/Final_Project_Git/Final_Project/'
+
+pygame.init()
+running = True
+res = (400, 300)
+screen = pygame.display.set_mode((0,0), pygame.FULLSCREEN)
+pygame.display.set_caption("SweetHearts")
+clock = pygame.time.Clock()
+
+# 2. Configure Picamera2
+picam2 = Picamera2()
+config = picam2.create_preview_configuration(
+    main={"size": res, "format": "BGR888"}
+)
+picam2.configure(config)
+picam2.start()
+
+pygame.mixer.init()
+pygame.mixer.music.load(pi_path + "Music/SweetHeartsSong.mp3")
+pygame.mixer.music.play(-1)
 
 class Game:
 
     def __init__(self):
 
         self.GameStateManager = GameStateManager('homescreen')
-        self.homescreen = HomeScreen(pygame_main.screen, self.GameStateManager)
-        self.music = Music(pygame_main.screen, self.GameStateManager)
-        self.bedroom = Bedroom(pygame_main.screen, self.GameStateManager)
-        self.camera = Camera(pygame_main.screen, self.GameStateManager)
-        self.dressup = DressUp(pygame_main.screen,self.GameStateManager)
+        self.homescreen = HomeScreen(screen, self.GameStateManager)
+        self.music = Music(screen, self.GameStateManager)
+        self.bedroom = Bedroom(screen, self.GameStateManager)
+        self.camera = Camera(screen, self.GameStateManager)
+        self.dressup = DressUp(screen,self.GameStateManager)
 
         self.states = {'homescreen': self.homescreen, 'music': self.music, 'bedroom':self.bedroom, 'camera':self.camera, 'dressup':self.dressup}
 
 
     def run(self):
         color_fill = (202,228,241)
-        while pygame_main.running:
+        global running
+        while running:
             # poll for events
             # pygame.QUIT event means the user clicked X to close your window
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
-                    self.running = False
+                    running = False
 
             self.states[self.GameStateManager.get_state()].run()
 
@@ -40,11 +60,11 @@ class Game:
             pygame.display.flip()
             pygame.display.update()
     
-            pygame_main.clock.tick(30)  # limits FPS to 60
+            clock.tick(30)  # limits FPS to 60
 
         pygame.mixer.music.stop()
-        pygame_main.picam2.stop()
-        pygame_main.picam2.close()
+        picam2.stop()
+        picam2.close()
         pygame.quit()
         sys.exit()
 
@@ -58,11 +78,8 @@ class GameStateManager:
     def set_state(self, state):
         self.currentState = state
 
-x = pygame_main.screen.get_width()
-y = pygame_main.screen.get_height()
-
-mac_path = '/Users/charlielehman/MadsPrograming/Final_Project/Final_Project/'
-pi_path = '/home/mads/Final_Project_Git/Final_Project/'
+x = screen.get_width()
+y = screen.get_height()
 
 
 color_fill = (202,228,241)
@@ -96,6 +113,7 @@ class HomeScreen:
         self.display = display
         self.gamestatemanager = gamestatemanager
     def run(self):
+        global running
         self.display.fill(color_fill)
 
         if bedroom_button_unpushed.draw(screen) == True:
@@ -156,13 +174,15 @@ class HomeScreen:
             pygame.display.flip()
             pygame.display.update()
             sleep(.25)
-            pygame_main.running = False
+            running = False
 
 class Music:
     def __init__(self, display, gamestatemanager):
         self.display = display
         self.gamestatemanager = gamestatemanager
     def run(self):
+        global running
+
         self.display.fill('blue')
         if Exit_button_unpushed.draw(screen) == True:
             self.display.fill('blue')
@@ -170,13 +190,15 @@ class Music:
             pygame.display.flip()
             pygame.display.update()
             sleep(.25)
-            pygame_main.running = False        
+            running = False        
 
 class Camera:
+
     def __init__(self, display, gamestatemanager):
         self.display = display
         self.gamestatemanager = gamestatemanager
     def run(self):
+        global running
         self.display.fill('red')
         if Exit_button_unpushed.draw(screen) == True:
             self.display.fill('red')
@@ -184,21 +206,23 @@ class Camera:
             pygame.display.flip()
             pygame.display.update()
             sleep(.25)
-            pygame_main.running = False
+            running = False
 
         # Capture frame as a NumPy array
-        frame = pygame_main.picam2.capture_array()
+        frame = picam2.capture_array()
 
         # Convert buffer to a Pygame Surface and draw it
-        img = pygame.image.frombuffer(frame.data, pygame_main.res, "RGB")
-        img_rect = img.get_rect(center=pygame_main.screen.get_rect().center)
-        pygame_main.screen.blit(img, img_rect)
+        img = pygame.image.frombuffer(frame.data, res, "RGB")
+        img_rect = img.get_rect(center=screen.get_rect().center)
+        screen.blit(img, img_rect)
 
 class Bedroom:
+
     def __init__(self, display, gamestatemanager):
         self.display = display
         self.gamestatemanager = gamestatemanager
     def run(self):
+        global running
         self.display.fill('green')
         if Exit_button_unpushed.draw(screen) == True:
             self.display.fill('green')
@@ -206,20 +230,24 @@ class Bedroom:
             pygame.display.flip()
             pygame.display.update()
             sleep(.25)
-            pygame_main.running = False
+            running = False
 
 class DressUp:
+
     def __init__(self, display, gamestatemanager):
         self.display = display
         self.gamestatemanager = gamestatemanager
     def run(self):
+        global running
         self.display.fill('orange')
         if Exit_button_unpushed.draw(screen) == True:
             self.display.fill('orange')
             pygame.display.flip()
             pygame.display.update()
             sleep(.25)
-            pygame_main.running = False
+            running = False
 
 
-game = Game()
+if __name__ == '__main__':
+    game = Game()
+    game.run()

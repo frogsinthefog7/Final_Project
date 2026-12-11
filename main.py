@@ -32,7 +32,6 @@ pygame.mixer.music.play(-1)
 class Game:
 
     def __init__(self):
-
         self.GameStateManager = GameStateManager('homescreen')
         self.homescreen = HomeScreen(screen, self.GameStateManager)
         self.music = Music(screen, self.GameStateManager)
@@ -176,7 +175,7 @@ class HomeScreen:
             sleep(.25)
             running = False
 
-class Music:r
+class Music:
     def __init__(self, display, gamestatemanager):
         self.display = display
         self.gamestatemanager = gamestatemanager

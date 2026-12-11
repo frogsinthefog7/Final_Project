@@ -176,14 +176,14 @@ class HomeScreen:
             sleep(.25)
             running = False
 
-class Music:r
+class Music:
     def __init__(self, display, gamestatemanager):
         self.display = display
         self.gamestatemanager = gamestatemanager
     def run(self):
         global running
 
-        self.display.fill('blue')
+        self.display.fill(color_fill)
         if Exit_button_unpushed.draw(screen) == True:
             self.display.fill('blue')
             Exit_button_pushed.draw(screen)
@@ -199,7 +199,7 @@ class Camera:
         self.gamestatemanager = gamestatemanager
     def run(self):
         global running
-        self.display.fill('red')
+        self.display.fill(color_fill)
         if Exit_button_unpushed.draw(screen) == True:
             self.display.fill('red')
             Exit_button_pushed.draw(screen)
@@ -223,7 +223,7 @@ class Bedroom:
         self.gamestatemanager = gamestatemanager
     def run(self):
         global running
-        self.display.fill('green')
+        self.display.fill(color_fill)
         if Exit_button_unpushed.draw(screen) == True:
             self.display.fill('green')
             Exit_button_pushed.draw(screen)
@@ -239,7 +239,7 @@ class DressUp:
         self.gamestatemanager = gamestatemanager
     def run(self):
         global running
-        self.display.fill('orange')
+        self.display.fill(color_fill)
         if Exit_button_unpushed.draw(screen) == True:
             self.display.fill('orange')
             pygame.display.flip()

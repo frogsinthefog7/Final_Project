@@ -10,16 +10,13 @@ clock = pygame.time.Clock()
 
 # 2. Configure Picamera2
 picam2 = Picamera2()
-screen = pygame.display.set_mode((0,0), pygame.FULLSCREEN)#add ,pygame.FULLSCREEN to make it not have an x out button
+screen = pygame.display.set_mode(res)#add ,pygame.FULLSCREEN to make it not have an x out button
 config = picam2.create_preview_configuration(
     main={"size": res, "format": "BGR888"}
 )
 picam2.configure(config)
 picam2.start()
 
-screen_rect = screen.get_rect()
-preview_rect = pygame.Rect((0,0), res)
-preview_rect.center = screen_rect.center
 
 # 3. Main Pygame Loop
 running = True
@@ -41,5 +38,7 @@ while running:
     clock.tick(30)
 
 # 4. Cleanup
+
 picam2.stop()
+picam2.close()
 pygame.quit()

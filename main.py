@@ -2,9 +2,10 @@ import pygame
 import sys
 from time import *
 from picamera2 import Picamera2
-#from pygame_main import *
 import button
-#import pygame_main
+import threading
+import RPi.GPIO as GPIO
+from pn532 import *
 
 #make assets
 mac_path = '/Users/charlielehman/MadsPrograming/Final_Project/Final_Project/'
@@ -32,14 +33,15 @@ pygame.mixer.music.play(-1)
 class Game:
 
     def __init__(self):
-        self.GameStateManager = GameStateManager('homescreen')
+        self.GameStateManager = GameStateManager('blank')
         self.homescreen = HomeScreen(screen, self.GameStateManager)
         self.music = Music(screen, self.GameStateManager)
         self.bedroom = Bedroom(screen, self.GameStateManager)
         self.camera = Camera(screen, self.GameStateManager)
         self.dressup = DressUp(screen,self.GameStateManager)
+        self.blank = Blank(screen, self.GameStateManager)
 
-        self.states = {'homescreen': self.homescreen, 'music': self.music, 'bedroom':self.bedroom, 'camera':self.camera, 'dressup':self.dressup}
+        self.states = {'homescreen': self.homescreen, 'music': self.music, 'bedroom':self.bedroom, 'camera':self.camera, 'dressup':self.dressup, 'blank':self.blank}
 
 
     def run(self):
@@ -245,8 +247,53 @@ class DressUp:
             pygame.display.update()
             sleep(.25)
             running = False
+        nfc_reader()
+
+class Blank:
+
+    def __init__(self, display, gamestatemanager):
+        self.display = display
+        self.gamestatemanager = gamestatemanager
+    def run(self):
+        global running
+        self.display.fill(color_fill)
+        if Exit_button_unpushed.draw(screen) == True:
+            self.display.fill('orange')
+            pygame.display.flip()
+            pygame.display.update()
+            sleep(.25)
+            running = False
+        nfc_reader()
 
 
-if __name__ == '__main__':
+def nfc_reader():
+    try:
+        pn532 = PN532_SPI(debug=False, reset=20, cs=4)
+        #pn532 = PN532_I2C(debug=False, reset=20, req=16)
+        #pn532 = PN532_UART(debug=False, reset=20)
+
+        ic, ver, rev, support = pn532.get_firmware_version()
+        print('Found PN532 with firmware version: {0}.{1}'.format(ver, rev))
+
+        # Configure PN532 to communicate with MiFare cards
+        pn532.SAM_configuration()
+
+        print('Waiting for RFID/NFC card...')
+        while True:
+            # Check if a card is available to read
+            uid = pn532.read_passive_target(timeout=0.5)
+            print('.', end="")
+            # Try again if no card is available.
+            if uid is None:
+                continue
+            print('Found card with UID:', [hex(i) for i in uid])
+            game.GameStateManager.set_state('homescreen')
+    except Exception as e:
+        print(e)
+    finally:
+        GPIO.cleanup()
+
+
+if __name__ == "__main__":
     game = Game()
     game.run()

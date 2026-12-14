@@ -5,12 +5,13 @@ is the most reliable and universally supported.
 After initialization, try waving various 13.56MHz RFID cards over it!
 """
 
-"""import RPi.GPIO as GPIO
-
+import RPi.GPIO as GPIO
 from pn532 import *
+import threading
+import time
+import main
 
-
-if __name__ == '__main__':
+def nfc_reader():
     try:
         pn532 = PN532_SPI(debug=False, reset=20, cs=4)
         #pn532 = PN532_I2C(debug=False, reset=20, req=16)
@@ -34,4 +35,4 @@ if __name__ == '__main__':
     except Exception as e:
         print(e)
     finally:
-        GPIO.cleanup()"""
+        GPIO.cleanup()

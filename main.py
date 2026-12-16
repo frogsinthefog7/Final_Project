@@ -125,6 +125,8 @@ Music_button_image_pushed = pygame.image.load(pi_path + "Buttons/Music_pushed.pn
 Music_button_image_unpushed = pygame.image.load(pi_path + "Buttons/Music_unpushed.png").convert_alpha()
 Exit_button_image_pushed = pygame.image.load(pi_path + "Buttons/Exit_pushed.png").convert_alpha()
 Exit_button_image_unpushed = pygame.image.load(pi_path + "Buttons/Exit_unpushed.png").convert_alpha()
+Next_button_image_pushed = pygame.image.load(pi_path + "Buttons/Next_Pushed.png").convert_alpha()
+Next_button_image_unpushed = pygame.image.load(pi_path + "Buttons/Exit_Unpushed.png").convert_alpha()
 
 #create buttons instance
 
@@ -138,6 +140,8 @@ Music_button_pushed = button.Button((x*3/4), (y*14/16), Music_button_image_pushe
 Music_button_unpushed = button.Button((x*3/4), (y*14/16), Music_button_image_unpushed, (y//100))
 Exit_button_pushed = button.Button((x*1/8), (y*14.75/16), Exit_button_image_pushed, (y//150))
 Exit_button_unpushed = button.Button((x*1/8), (y*14.75/16), Exit_button_image_unpushed, (y//150))
+Next_button_pushed = button.Button((x*7/8), (y*14.75/16), Next_button_image_pushed, (y//150))
+Next_button_unpushed = button.Button((x*7/8), (y*14.75/16), Next_button_image_unpushed, (y//150))
 
 class HomeScreen:
 
@@ -232,13 +236,25 @@ class Camera:
     def run(self):
         global running
         self.display.fill(color_fill)
+
         if Exit_button_unpushed.draw(screen) == True:
-            self.display.fill('red')
+            self.display.fill(color_fill)
             Exit_button_pushed.draw(screen)
+            Next_button_unpushed.draw(screen)
             pygame.display.flip()
             pygame.display.update()
             sleep(.25)
             running = False
+
+        if Next_button_unpushed.draw(screen) == True:
+            self.display.fill(color_fill)
+            Exit_button_unpushed.draw(screen)
+            Next_button_pushed.draw(screen)
+            pygame.display.flip()
+            pygame.display.update()
+            sleep(.25)
+            picam2.capture_file("hello.jpg")
+
 
         # Capture frame as a NumPy array
         frame = picam2.capture_array()

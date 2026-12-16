@@ -45,7 +45,7 @@ class Game:
         self.dressup = DressUp(screen,self.GameStateManager)
         #self.blank = Blank(screen, self.GameStateManager)
 
-        self.states = {'homescreen': self.homescreen, 'music': self.music, 'bedroom':self.bedroom, 'camera':self.camera, 'dressup':self.dressup, 'blank':self.blank}
+        self.states = {'homescreen': self.homescreen, 'music': self.music, 'bedroom':self.bedroom, 'camera':self.camera, 'dressup':self.dressup}
 
 
     def run(self):

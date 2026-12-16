@@ -85,7 +85,6 @@ class GameStateManager:
 
 x = screen.get_width()
 y = screen.get_height()
-game = Game()
 
 color_fill = (202,228,241)
 Bedroom_button_image_pushed = pygame.image.load(pi_path + "Buttons/Bedroom_pushed.png").convert_alpha()
@@ -339,6 +338,8 @@ def nfc_reader():
         print(e)
     finally:
         GPIO.cleanup()
+
+game = Game()
 
 if __name__ == "__main__":
     game.run()

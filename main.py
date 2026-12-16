@@ -198,7 +198,20 @@ class Music:
             pygame.display.flip()
             pygame.display.update()
             sleep(.25)
-            running = False        
+            running = False       
+        if Next_button_unpushed.draw(screen) == True:
+            self.display.fill(color_fill)
+            Exit_button_unpushed.draw(screen)
+            Next_button_pushed.draw(screen)
+            pygame.display.flip()
+            pygame.display.update()
+            sleep(.25)
+            pygame.mixer.music.load(pi_path + "Music/CherryBombSong.mp3")
+            pygame.mixer.music.play(-1)
+
+
+            
+ 
 
 class Camera:
 
@@ -266,7 +279,6 @@ class DressUp:
             pygame.display.update()
             sleep(.25)
             running = False
-        nfc_reader()
 
 """class Blank:
 

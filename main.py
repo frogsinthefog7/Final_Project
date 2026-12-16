@@ -37,13 +37,13 @@ pygame.mixer.music.play(-1)
 class Game:
 
     def __init__(self):
-        self.GameStateManager = GameStateManager('blank')
+        self.GameStateManager = GameStateManager('homescreen')
         self.homescreen = HomeScreen(screen, self.GameStateManager)
         self.music = Music(screen, self.GameStateManager)
         self.bedroom = Bedroom(screen, self.GameStateManager)
         self.camera = Camera(screen, self.GameStateManager)
         self.dressup = DressUp(screen,self.GameStateManager)
-        self.blank = Blank(screen, self.GameStateManager)
+        #self.blank = Blank(screen, self.GameStateManager)
 
         self.states = {'homescreen': self.homescreen, 'music': self.music, 'bedroom':self.bedroom, 'camera':self.camera, 'dressup':self.dressup, 'blank':self.blank}
 
@@ -268,7 +268,7 @@ class DressUp:
             running = False
         nfc_reader()
 
-class Blank:
+"""class Blank:
 
     def __init__(self, display, gamestatemanager):
         self.display = display
@@ -312,7 +312,7 @@ class Blank:
     finally:
         GPIO.cleanup()
 
-def nfc_reader():
+#def nfc_reader():
     global game
     try:
         pn532 = PN532_SPI(debug=False, reset=20, cs=4)
@@ -339,7 +339,7 @@ def nfc_reader():
         print(e)
     finally:
         GPIO.cleanup()
-
+"""
 
 
 if __name__ == "__main__":

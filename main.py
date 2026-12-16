@@ -313,6 +313,7 @@ class Blank:
         GPIO.cleanup()
 
 def nfc_reader():
+    global game
     try:
         pn532 = PN532_SPI(debug=False, reset=20, cs=4)
         #pn532 = PN532_I2C(debug=False, reset=20, req=16)
@@ -339,7 +340,8 @@ def nfc_reader():
     finally:
         GPIO.cleanup()
 
-game = Game()
+
 
 if __name__ == "__main__":
+    game = Game()
     game.run()

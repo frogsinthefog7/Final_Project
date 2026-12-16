@@ -148,7 +148,7 @@ class HomeScreen:
         global running
         self.display.fill(color_fill)
 
-        if bedroom_button_unpushed.draw(screen) == True:
+        """if bedroom_button_unpushed.draw(screen) == True:
             self.display.fill(color_fill)
             camera_button_unpushed.draw(screen)
             DressUp_button_unpushed.draw(screen)
@@ -158,7 +158,7 @@ class HomeScreen:
             pygame.display.flip()
             pygame.display.update()
             sleep(.25)
-            game.GameStateManager.set_state('bedroom')
+            game.GameStateManager.set_state('bedroom')"""
             
         if camera_button_unpushed.draw(screen) == True:
             self.display.fill(color_fill)
@@ -172,7 +172,7 @@ class HomeScreen:
             sleep(.25)
             game.GameStateManager.set_state('camera')
             
-        if DressUp_button_unpushed.draw(screen) == True:
+        """if DressUp_button_unpushed.draw(screen) == True:
             self.display.fill(color_fill)
             DressUp_button_pushed.draw(screen)
             camera_button_unpushed.draw(screen)
@@ -182,7 +182,7 @@ class HomeScreen:
             pygame.display.flip()
             pygame.display.update()
             sleep(.25)
-            game.GameStateManager.set_state('dressup')
+            game.GameStateManager.set_state('dressup')"""
             
         if Music_button_unpushed.draw(screen) == True:
             self.display.fill(color_fill)

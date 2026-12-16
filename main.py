@@ -98,7 +98,7 @@ Music_button_image_unpushed = pygame.image.load(pi_path + "Buttons/Music_unpushe
 Exit_button_image_pushed = pygame.image.load(pi_path + "Buttons/Exit_pushed.png").convert_alpha()
 Exit_button_image_unpushed = pygame.image.load(pi_path + "Buttons/Exit_unpushed.png").convert_alpha()
 Next_button_image_pushed = pygame.image.load(pi_path + "Buttons/Next_Pushed.png").convert_alpha()
-Next_button_image_unpushed = pygame.image.load(pi_path + "Buttons/Exit_Unpushed.png").convert_alpha()
+Next_button_image_unpushed = pygame.image.load(pi_path + "Buttons/Next_Unpushed.png").convert_alpha()
 
 #create buttons instance
 

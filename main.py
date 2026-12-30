@@ -43,6 +43,8 @@ Exit_button_image_pushed = pygame.image.load(mac_path + "Buttons/Exit_pushed.png
 Exit_button_image_unpushed = pygame.image.load(mac_path + "Buttons/Exit_unpushed.png").convert_alpha()
 Next_button_image_pushed = pygame.image.load(mac_path + "Buttons/Next_Pushed.png").convert_alpha()
 Next_button_image_unpushed = pygame.image.load(mac_path + "Buttons/Next_Unpushed.png").convert_alpha()
+Back_button_image_pushed = pygame.image.load(mac_path + "Buttons/Back_Unpushed.png").convert_alpha()
+Back_button_image_unpushed = pygame.image.load(mac_path + "Buttons/Back_Unpushed.png").convert_alpha()
 
 #create buttons instance
 
@@ -58,6 +60,8 @@ Exit_button_pushed = button.Button((x*1/8), (y*14.75/16), Exit_button_image_push
 Exit_button_unpushed = button.Button((x*1/8), (y*14.75/16), Exit_button_image_unpushed, (y//150))
 Next_button_pushed = button.Button((x*7/8), (y*14.75/16), Next_button_image_pushed, (y//150))
 Next_button_unpushed = button.Button((x*7/8), (y*14.75/16), Next_button_image_unpushed, (y//150))
+Back_button_unpushed = button.Button((x*1/8), (y*14.75/16), Back_button_image_unpushed, (y//150))
+Back_button_pushed = button.Button((x*1/8), (y*14.75/16), Back_button_image_unpushed, (y//150))
 
 """# Configure Picamera2
 picam2 = Picamera2()
@@ -68,8 +72,6 @@ picam2.configure(config)
 picam2.start()"""
 
 pygame.mixer.music.play(-1)
-
-
 
 class Game:
 
@@ -129,7 +131,7 @@ class HomeScreen:
         global running
         self.display.fill(color_fill)
 
-        """if bedroom_button_unpushed.draw(screen) == True:
+        if bedroom_button_unpushed.draw(screen) == True:
             self.display.fill(color_fill)
             camera_button_unpushed.draw(screen)
             DressUp_button_unpushed.draw(screen)
@@ -139,7 +141,7 @@ class HomeScreen:
             pygame.display.flip()
             pygame.display.update()
             sleep(.25)
-            game.GameStateManager.set_state('bedroom')"""
+            game.GameStateManager.set_state('bedroom')
             
         if camera_button_unpushed.draw(screen) == True:
             self.display.fill(color_fill)
@@ -153,7 +155,7 @@ class HomeScreen:
             sleep(.25)
             game.GameStateManager.set_state('camera')
             
-        """if DressUp_button_unpushed.draw(screen) == True:
+        if DressUp_button_unpushed.draw(screen) == True:
             self.display.fill(color_fill)
             DressUp_button_pushed.draw(screen)
             camera_button_unpushed.draw(screen)
@@ -163,7 +165,7 @@ class HomeScreen:
             pygame.display.flip()
             pygame.display.update()
             sleep(.25)
-            game.GameStateManager.set_state('dressup')"""
+            game.GameStateManager.set_state('dressup')
             
         if Music_button_unpushed.draw(screen) == True:
             self.display.fill(color_fill)
@@ -197,13 +199,14 @@ class Music:
         global running
 
         self.display.fill(color_fill)
-        if Exit_button_unpushed.draw(screen) == True:
+        if Back_button_unpushed.draw(screen) == True:
             self.display.fill('blue')
-            Exit_button_pushed.draw(screen)
+            Next_button_unpushed.draw(screen)
+            Back_button_pushed.draw(screen)
             pygame.display.flip()
             pygame.display.update()
             sleep(.25)
-            running = False       
+            game.GameStateManager.set_state('Homescreen')     
         if Next_button_unpushed.draw(screen) == True:
             self.display.fill(color_fill)
             Exit_button_unpushed.draw(screen)
@@ -223,14 +226,14 @@ class Camera:
         global running
         self.display.fill(color_fill)
 
-        if Exit_button_unpushed.draw(screen) == True:
+        if Back_button_unpushed.draw(screen) == True:
             self.display.fill(color_fill)
-            Exit_button_pushed.draw(screen)
+            Back_button_pushed.draw(screen)
             Next_button_unpushed.draw(screen)
             capture.get_and_flip()
             pygame.display.update()
             sleep(.25)
-            running = False
+            game.GameStateManager.set_state('Homescreen')
 
         if Next_button_unpushed.draw(screen) == True:
             self.display.fill(color_fill)
@@ -268,7 +271,7 @@ class Bedroom:
             pygame.display.flip()
             pygame.display.update()
             sleep(.25)
-            running = False
+            game.GameStateManager.set_state('Homescreen')
 
 class DressUp:
 
